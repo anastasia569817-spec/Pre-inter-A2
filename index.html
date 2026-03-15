@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>1B – Vocabulary & Grammar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a2e;--paper:#faf9f6;--cream:#f2efe8;--accent:#c0392b;--accent2:#e67e22;
+  --green:#27ae60;--red:#e74c3c;--muted:#8a8a9a;--border:#ddd9d0;
+  --card:#ffffff;--radius:14px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;padding:32px 16px}
+
+.wrap{max-width:800px;margin:0 auto}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:40px;animation:fadeUp .6s ease both}
+.header .eyebrow{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.header h1{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,52px);font-weight:900;line-height:1.1;color:var(--ink);margin-bottom:8px}
+.header p{font-size:15px;color:var(--muted)}
+
+/* TABS */
+.tabs{display:flex;gap:0;background:var(--cream);border-radius:99px;padding:5px;margin-bottom:36px;border:1px solid var(--border)}
+.tab{flex:1;padding:11px 20px;border:none;border-radius:99px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);transition:all .25s}
+.tab.active{background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(26,26,46,.25)}
+
+/* SECTION */
+.section{display:none;animation:fadeUp .4s ease both}
+.section.active{display:block}
+
+/* INSTRUCTION */
+.instruction{background:var(--cream);border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 10px 10px 0;font-size:14px;color:#555;margin-bottom:28px}
+.instruction strong{color:var(--ink)}
+
+/* PROGRESS */
+.prog-wrap{margin-bottom:24px}
+.prog-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.prog-meta span:last-child{font-weight:600;color:var(--ink)}
+.prog-bar{height:5px;background:var(--border);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;width:0%;transition:width .4s ease}
+
+/* PICTURES ROW */
+.pics{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.pic-tile{flex:1;min-width:120px;background:var(--cream);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px;text-align:center}
+.pic-tile .emoji{font-size:38px;display:block;margin-bottom:8px}
+.pic-tile .pic-num{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* Q CARD (vocab) */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:12px;transition:border-color .2s,box-shadow .2s}
+.q-card:hover{border-color:#c4c0b6;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.q-card.correct{border-color:var(--green);background:#f0faf4}
+.q-card.wrong{border-color:var(--red);background:#fff5f5}
+.q-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.q-clue{font-size:15px;line-height:1.6;color:var(--ink);margin-bottom:14px}
+.q-clue b{font-weight:600}
+.input-row{display:flex;align-items:center;gap:10px}
+.v-input{border:none;border-bottom:2px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--ink);padding:4px 6px;outline:none;min-width:160px;transition:border-color .2s}
+.v-input:focus{border-bottom-color:var(--accent)}
+.v-input.ok{border-bottom-color:var(--green);color:var(--green)}
+.v-input.no{border-bottom-color:var(--red);color:var(--red)}
+.chk-btn{padding:7px 16px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;white-space:nowrap}
+.chk-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fb{font-size:13px;margin-top:8px;padding:6px 10px;border-radius:8px;display:none}
+.fb.ok{background:#d4edda;color:#155724}
+.fb.no{background:#f8d7da;color:#721c24}
+.q-hint{font-size:12px;color:var(--muted);margin-top:6px;font-style:italic}
+
+/* DIALOGUE CARD (grammar) */
+.d-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:12px;transition:border-color .2s,box-shadow .2s}
+.d-card:hover{border-color:#c4c0b6;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.d-card.correct{border-color:var(--green)}
+.d-card.wrong{border-color:var(--red)}
+.d-num{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.d-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;font-size:15px;line-height:2;color:var(--ink);margin-bottom:2px}
+.d-speaker{font-weight:700;color:var(--accent);min-width:16px;margin-right:4px}
+.g-input{border:none;border-bottom:2px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--ink);padding:2px 4px;outline:none;transition:border-color .2s;text-align:center}
+.g-input:focus{border-bottom-color:var(--accent)}
+.g-input.ok{border-bottom-color:var(--green);color:var(--green)}
+.g-input.no{border-bottom-color:var(--red);color:var(--red)}
+.d-hint-tag{font-size:12px;color:var(--muted);font-style:italic;margin-left:4px}
+.d-answers{font-size:12px;color:var(--muted);font-style:italic;margin-top:6px;display:none}
+.given{font-weight:600;text-decoration:underline;text-decoration-color:var(--border)}
+
+/* ACTIONS */
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:12px 26px;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;flex:1;min-width:120px}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#2d2d4e;transform:translateY(-1px);box-shadow:0 6px 18px rgba(26,26,46,.25)}
+.btn-show{background:var(--cream);color:var(--ink);border:1px solid var(--border)}
+.btn-show:hover{background:#e8e4db}
+.btn-reset{background:var(--cream);color:var(--muted);border:1px solid var(--border)}
+.btn-reset:hover{background:#e8e4db;color:var(--ink)}
+
+/* SCORE BOX */
+.score-box{display:none;margin-top:24px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:24px;text-align:center;animation:fadeUp .3s ease both}
+.score-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;line-height:1}
+.score-label{font-size:13px;opacity:.7;margin-top:4px}
+.score-msg{font-size:16px;font-weight:600;margin-top:12px}
+
+/* TIP BOX */
+.tip-box{margin-top:28px;background:var(--cream);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px}
+.tip-box h3{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.tip-box ul{list-style:none;font-size:14px;color:#4a4a5a}
+.tip-box ul li{margin-bottom:7px;padding-left:4px}
+.tip-box ul li::before{content:"💡 "}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){
+  .pics{gap:8px}
+  .pic-tile{min-width:80px;padding:12px 8px}
+  .pic-tile .emoji{font-size:28px}
+  .actions{flex-direction:column}
+  .btn{flex:unset}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="eyebrow">Unit 1B · English</div>
+    <h1>Describing People<br>& Present Simple</h1>
+    <p>Adult learner · Intermediate</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('vocab')">📝 Vocabulary</button>
+    <button class="tab" onclick="switchTab('grammar')">🔤 Grammar</button>
+  </div>
+
+  <!-- ═══════════════ VOCABULARY ═══════════════ -->
+  <div id="vocab" class="section active">
+    <div class="instruction">✏️ Look at the pictures and definitions. <strong>Write the words.</strong></div>
+
+    <div class="pics">
+      <div class="pic-tile"><span class="emoji">👨</span><span class="pic-num">Picture 1</span></div>
+      <div class="pic-tile"><span class="emoji">👱</span><span class="pic-num">Picture 2</span></div>
+      <div class="pic-tile"><span class="emoji">🧔</span><span class="pic-num">Picture 3</span></div>
+      <div class="pic-tile"><span class="emoji">👩‍🦱</span><span class="pic-num">Picture 4</span></div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-meta"><span>Progress</span><span id="v-prog-txt">0 / 15</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="v-prog-fill"></div></div>
+    </div>
+
+    <div id="vocab-list"></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="checkAllVocab()">✅ Check All</button>
+      <button class="btn btn-show" onclick="showAllVocab()">🔍 Show Answers</button>
+      <button class="btn btn-reset" onclick="resetVocab()">🔄 Reset</button>
+    </div>
+    <div class="score-box" id="v-score-box">
+      <div class="score-num" id="v-score-num">0/15</div>
+      <div class="score-label">correct answers</div>
+      <div class="score-msg" id="v-score-msg"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ GRAMMAR ═══════════════ -->
+  <div id="grammar" class="section">
+    <div class="instruction">✏️ Complete the conversations with the <strong>present simple</strong> form of the verbs in brackets.</div>
+
+    <div class="prog-wrap">
+      <div class="prog-meta"><span>Progress</span><span id="g-prog-txt">0 / 0</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="g-prog-fill"></div></div>
+    </div>
+
+    <div id="grammar-list"></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="checkAllGrammar()">✅ Check All</button>
+      <button class="btn btn-show" onclick="showAllGrammar()">🔍 Show Answers</button>
+      <button class="btn btn-reset" onclick="resetGrammar()">🔄 Reset</button>
+    </div>
+    <div class="score-box" id="g-score-box">
+      <div class="score-num" id="g-score-num">0/0</div>
+      <div class="score-label">correct answers</div>
+      <div class="score-msg" id="g-score-msg"></div>
+    </div>
+
+    <div class="tip-box">
+      <h3>Remember</h3>
+      <ul>
+        <li>He / She / It → add <strong>-s</strong> or <strong>-es</strong> &nbsp;(she works, he watches)</li>
+        <li>Negatives → <strong>don't / doesn't + infinitive</strong> &nbsp;(I don't like, she doesn't go)</li>
+        <li>Questions → <strong>Do / Does + subject + infinitive?</strong> &nbsp;(Do you go? Does she work?)</li>
+        <li>Stative verbs (know, like, have, want) are rarely used in continuous forms</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ─── VOCAB DATA ─── */
+const vocabItems = [
+  {n:1,  clue:"Picture 1",                                                               answer:"moustache",     hint:"facial hair above the lip"},
+  {n:2,  clue:"A person who can make other people <b>laugh</b>",                         answer:"funny",         hint:"5 letters"},
+  {n:3,  clue:"Another way of saying <b>thin</b>",                                       answer:"slim",          hint:"4 letters"},
+  {n:4,  clue:"Picture 2",                                                               answer:"bald",          hint:"no hair"},
+  {n:5,  clue:"An adjective for someone who <b>doesn't like spending money</b>",         answer:"mean",          hint:"4 letters"},
+  {n:6,  clue:"<b>Not tall, not short</b>",                                              answer:"medium-height", hint:"hyphenated"},
+  {n:7,  clue:"Another word for <b>fair</b>",                                            answer:"blonde",        hint:"light hair colour"},
+  {n:8,  clue:"Picture 3",                                                               answer:"beard",         hint:"facial hair on the chin"},
+  {n:9,  clue:"A synonym of <b>intelligent</b>",                                         answer:"clever",        hint:"6 letters"},
+  {n:10, clue:"The opposite of <b>lazy</b>",                                             answer:"hard-working",  hint:"hyphenated"},
+  {n:11, clue:"<b>Heavier</b> than is healthy",                                          answer:"overweight",    hint:"10 letters"},
+  {n:12, clue:"Picture 4 — type of hair",                                                answer:"curly",         hint:"not straight, not wavy"},
+  {n:13, clue:"The opposite of <b>light</b> brown hair",                                 answer:"dark",          hint:"4 letters"},
+  {n:14, clue:"Somebody who <b>doesn't talk a lot</b>",                                  answer:"quiet",         hint:"5 letters"},
+  {n:15, clue:"A person who's <b>friendly and kind</b>",                                 answer:"nice",          hint:"4 letters"},
+];
+
+/* ─── GRAMMAR DATA ─── */
+const dialogues = [
+  {n:1, lines:[
+    {sp:"A", parts:["Your dog ",{given:"is"}," a bit overweight."], hint:"(be)"},
+    {sp:"B", parts:["Yes, he ",{given:"eats"}," too much food!"], hint:"(eat)"},
+  ]},
+  {n:2, lines:[
+    {sp:"A", parts:["How often ",{id:"g2a",ans:["do you see"],sz:11}," your grandparents?"], hint:"(you / see)"},
+    {sp:"B", parts:["I usually ",{id:"g2b",ans:["visit"],sz:7}," them twice a year."], hint:"(visit)"},
+  ]},
+  {n:3, lines:[
+    {sp:"A", parts:[{id:"g3a",ans:["Does it snow"],sz:13}," here in winter?"], hint:"(it / snow)"},
+    {sp:"B", parts:["No, but it ",{id:"g3b",ans:["rains"],sz:6}," a lot."], hint:"(rain)"},
+  ]},
+  {n:4, lines:[
+    {sp:"A", parts:["What ",{id:"g4a",ans:["does Sam's new girlfriend look like"],sz:30},"?"], hint:"(Sam's new girlfriend / look like)"},
+    {sp:"B", parts:["She ",{id:"g4b",ans:["has"],sz:4}," long blonde hair and big dark brown eyes."], hint:"(have)"},
+  ]},
+  {n:5, lines:[
+    {sp:"A", parts:["How often ",{id:"g5a",ans:["do you go"],sz:10}," to the gym?"], hint:"(you / go)"},
+    {sp:"B", parts:["Hardly ever! I ",{id:"g5b",ans:["don't like","do not like"],sz:10}," doing exercise."], hint:"(not like)"},
+  ]},
+  {n:6, lines:[
+    {sp:"A", parts:[{id:"g6a",ans:["Is"],sz:3}," your husband a vegetarian?"], hint:"(be)"},
+    {sp:"B", parts:["No, but he ",{id:"g6b",ans:["doesn't eat","does not eat"],sz:12}," much meat."], hint:"(not eat)"},
+  ]},
+  {n:7, lines:[
+    {sp:"A", parts:["What time ",{id:"g7a",ans:["does your Italian class finish"],sz:26},"?"], hint:"(your Italian class / finish)"},
+    {sp:"B", parts:["It ",{id:"g7b",ans:["finishes"],sz:8}," at seven o'clock."], hint:"(finish)"},
+  ]},
+  {n:8, lines:[
+    {sp:"A", parts:["Your daughter ",{id:"g8a",ans:["looks"],sz:6}," very shy."], hint:"(look)"},
+    {sp:"B", parts:["Yes, she ",{id:"g8b",ans:["doesn't talk","does not talk"],sz:12}," much."], hint:"(not talk)"},
+  ]},
+  {n:9, lines:[
+    {sp:"A", parts:["What ",{id:"g9a",ans:["is your English teacher like"],sz:23},"?"], hint:"(your English teacher / be like)"},
+    {sp:"B", parts:["She ",{id:"g9b",ans:["'s","is"],sz:3}," really kind and funny."], hint:"(be)"},
+  ]},
+  {n:10, lines:[
+    {sp:"A", parts:[{id:"g10a",ans:["Do you always do"],sz:16}," your English homework?"], hint:"(you / always do)"},
+    {sp:"B", parts:["No, I sometimes ",{id:"g10b",ans:["forget"],sz:7},"!"], hint:"(forget)"},
+  ]},
+  {n:11, lines:[
+    {sp:"A", parts:["We ",{id:"g11a",ans:["don't get on","do not get on"],sz:13}," very well with our neighbours."], hint:"(not get on)"},
+    {sp:"B", parts:["Why not? ",{id:"g11b",ans:["Do they make"],sz:13}," a lot of noise?"], hint:"(they / make)"},
+  ]},
+  {n:12, lines:[
+    {sp:"A", parts:["What time ",{id:"g12a",ans:["does the supermarket open"],sz:22},"?"], hint:"(the supermarket / open)"},
+    {sp:"B", parts:["I ",{id:"g12b",ans:["don't know","do not know"],sz:10},". Look online."], hint:"(not know)"},
+  ]},
+];
+
+/* ─── HELPERS ─── */
+const norm = s => s.trim().toLowerCase().replace(/['']/g,"'").replace(/\s+/g,' ');
+const scoreMsg = pct => {
+  if(pct===100) return "🏆 Perfect! Outstanding!";
+  if(pct>=80) return "🌟 Excellent! Almost there!";
+  if(pct>=60) return "👍 Good effort! Keep practising!";
+  if(pct>=40) return "📚 Keep going! Review and try again.";
+  return "💪 Don't give up! Study the tips and retry.";
+};
+
+/* ─── BUILD VOCAB ─── */
+function buildVocab(){
+  const c=document.getElementById('vocab-list'); c.innerHTML='';
+  vocabItems.forEach(q=>{
+    const d=document.createElement('div'); d.className='q-card'; d.id='vcard-'+q.n;
+    d.innerHTML=`<div class="q-label">Question ${q.n}</div>
+      <div class="q-clue">${q.clue}</div>
+      <div class="input-row">
+        <input class="v-input" id="vi-${q.n}" placeholder="your answer…" autocomplete="off"
+          oninput="vProgress()" onkeydown="if(event.key==='Enter')checkOneVocab(${q.n})">
+        <button class="chk-btn" onclick="checkOneVocab(${q.n})">Check</button>
+      </div>
+      <div class="q-hint">Hint: ${q.hint}</div>
+      <div class="fb" id="vfb-${q.n}"></div>`;
+    c.appendChild(d);
+  });
+  vProgress();
+}
+
+function vProgress(){
+  let filled=0;
+  vocabItems.forEach(q=>{const i=document.getElementById('vi-'+q.n);if(i&&i.value.trim())filled++;});
+  const pct=Math.round(filled/15*100);
+  document.getElementById('v-prog-fill').style.width=pct+'%';
+  document.getElementById('v-prog-txt').textContent=filled+' / 15';
+}
+
+function checkOneVocab(n){
+  const q=vocabItems[n-1];
+  const inp=document.getElementById('vi-'+n);
+  const fb=document.getElementById('vfb-'+n);
+  const card=document.getElementById('vcard-'+n);
+  const val=norm(inp.value);
+  const correct=norm(q.answer);
+  inp.classList.remove('ok','no');
+  fb.classList.remove('ok','no'); fb.style.display='none';
+  if(!inp.value.trim()) return;
+  if(val===correct){
+    inp.classList.add('ok'); inp.disabled=true;
+    card.className='q-card correct';
+    fb.className='fb ok'; fb.textContent='✓ Correct!'; fb.style.display='block';
+  } else {
+    inp.classList.add('no');
+    card.className='q-card wrong';
+    fb.className='fb no'; fb.textContent='✗ Answer: '+q.answer; fb.style.display='block';
+  }
+  vProgress();
+}
+
+function checkAllVocab(){
+  vocabItems.forEach(q=>checkOneVocab(q.n));
+  let correct=0;
+  vocabItems.forEach(q=>{const i=document.getElementById('vi-'+q.n);if(i&&norm(i.value)===norm(q.answer))correct++;});
+  showScore('v',correct,15);
+}
+
+function showAllVocab(){
+  vocabItems.forEach(q=>{
+    const inp=document.getElementById('vi-'+q.n);
+    const fb=document.getElementById('vfb-'+q.n);
+    const card=document.getElementById('vcard-'+q.n);
+    inp.value=q.answer; inp.classList.remove('no'); inp.classList.add('ok'); inp.disabled=true;
+    card.className='q-card correct';
+    fb.className='fb ok'; fb.textContent='✓ '+q.answer; fb.style.display='block';
+  });
+  vProgress();
+  showScore('v',15,15);
+}
+
+function resetVocab(){
+  vocabItems.forEach(q=>{
+    const inp=document.getElementById('vi-'+q.n);
+    const fb=document.getElementById('vfb-'+q.n);
+    inp.value=''; inp.disabled=false; inp.classList.remove('ok','no');
+    fb.style.display='none'; fb.className='fb';
+    document.getElementById('vcard-'+q.n).className='q-card';
+  });
+  document.getElementById('v-score-box').style.display='none';
+  vProgress();
+  document.querySelector('#vocab .v-input')?.focus();
+}
+
+/* ─── BUILD GRAMMAR ─── */
+let gTotal=0;
+function buildGrammar(){
+  const c=document.getElementById('grammar-list'); c.innerHTML=''; gTotal=0;
+  dialogues.forEach(dlg=>{
+    const d=document.createElement('div'); d.className='d-card'; d.id='dc-'+dlg.n;
+    let html=`<div class="d-num">Dialogue ${dlg.n}</div>`;
+    let wrongAnswers=[];
+    dlg.lines.forEach(line=>{
+      html+=`<div class="d-line"><span class="d-speaker">${line.sp}</span>`;
+      line.parts.forEach(p=>{
+        if(typeof p==='string'){
+          html+=`<span>${p}</span>`;
+        } else if(p.given){
+          html+=`<span class="given">${p.given}</span>`;
+        } else {
+          gTotal++;
+          wrongAnswers.push(p.ans[0]);
+          const w=Math.max(p.sz||10,8);
+          html+=`<input class="g-input" id="${p.id}" style="width:${w*9}px" placeholder="…" autocomplete="off"
+            oninput="gProgress()" onkeydown="if(event.key==='Enter')checkOneGInput('${p.id}')">`;
+        }
+      });
+      html+=`<span class="d-hint-tag">${line.hint||''}</span></div>`;
+    });
+    html+=`<div class="d-answers" id="dans-${dlg.n}"></div>`;
+    d.innerHTML=html; c.appendChild(d);
+  });
+  document.getElementById('g-prog-txt').textContent='0 / '+gTotal;
+  gProgress();
+}
+
+function gProgress(){
+  const allIds=getAllGInputIds(); let filled=0;
+  allIds.forEach(id=>{const el=document.getElementById(id);if(el&&el.value.trim())filled++;});
+  const pct=Math.round(filled/gTotal*100);
+  document.getElementById('g-prog-fill').style.width=pct+'%';
+  document.getElementById('g-prog-txt').textContent=filled+' / '+gTotal;
+}
+
+function getAllGInputIds(){
+  const ids=[];
+  dialogues.forEach(dlg=>dlg.lines.forEach(l=>l.parts.forEach(p=>{if(p.id)ids.push(p.id);})));
+  return ids;
+}
+
+function getGInputData(id){
+  for(const dlg of dialogues) for(const l of dlg.lines) for(const p of l.parts) if(p.id===id) return p;
+  return null;
+}
+
+function checkOneGInput(id){
+  const el=document.getElementById(id);
+  const data=getGInputData(id);
+  if(!data||!el) return;
+  const val=norm(el.value);
+  const valids=data.ans.map(a=>norm(a));
+  el.classList.remove('ok','no');
+  if(!el.value.trim()) return;
+  if(valids.includes(val)){el.classList.add('ok'); el.disabled=true;}
+  else {el.classList.add('no');}
+  gProgress();
+}
+
+function checkAllGrammar(){
+  getAllGInputIds().forEach(id=>checkOneGInput(id));
+  // per-dialogue state
+  dialogues.forEach(dlg=>{
+    const card=document.getElementById('dc-'+dlg.n);
+    const dans=document.getElementById('dans-'+dlg.n);
+    const inputs=[];
+    dlg.lines.forEach(l=>l.parts.forEach(p=>{if(p.id)inputs.push(p);}));
+    if(!inputs.length) return;
+    const wrongs=inputs.filter(p=>{const el=document.getElementById(p.id);return el&&!el.classList.contains('ok');});
+    if(wrongs.length===0){
+      card.className='d-card correct'; dans.style.display='none';
+    } else {
+      card.className='d-card wrong';
+      dans.textContent='Answers: '+wrongs.map(p=>p.ans[0]).join(' / ');
+      dans.style.display='block';
+    }
+  });
+  let correct=0;
+  getAllGInputIds().forEach(id=>{const el=document.getElementById(id);if(el&&el.classList.contains('ok'))correct++;});
+  showScore('g',correct,gTotal);
+}
+
+function showAllGrammar(){
+  getAllGInputIds().forEach(id=>{
+    const el=document.getElementById(id);
+    const data=getGInputData(id);
+    if(!el||!data) return;
+    el.value=data.ans[0]; el.classList.remove('no'); el.classList.add('ok'); el.disabled=true;
+  });
+  dialogues.forEach(dlg=>{
+    document.getElementById('dc-'+dlg.n).className='d-card correct';
+    const dans=document.getElementById('dans-'+dlg.n); dans.style.display='none';
+  });
+  gProgress(); showScore('g',gTotal,gTotal);
+}
+
+function resetGrammar(){
+  getAllGInputIds().forEach(id=>{
+    const el=document.getElementById(id);
+    el.value=''; el.disabled=false; el.classList.remove('ok','no');
+  });
+  dialogues.forEach(dlg=>{
+    document.getElementById('dc-'+dlg.n).className='d-card';
+    const dans=document.getElementById('dans-'+dlg.n); dans.style.display='none';
+  });
+  document.getElementById('g-score-box').style.display='none';
+  gProgress();
+  document.querySelector('#grammar .g-input')?.focus();
+}
+
+/* ─── SCORE ─── */
+function showScore(prefix,correct,total){
+  const box=document.getElementById(prefix+'-score-box');
+  document.getElementById(prefix+'-score-num').textContent=correct+'/'+total;
+  document.getElementById(prefix+'-score-msg').textContent=scoreMsg(Math.round(correct/total*100));
+  box.style.display='block';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ─── TABS ─── */
+function switchTab(tab){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  document.querySelectorAll('.tab').forEach(b=>{
+    if((tab==='vocab'&&b.textContent.includes('Vocab'))||(tab==='grammar'&&b.textContent.includes('Grammar'))) b.classList.add('active');
+  });
+}
+
+buildVocab();
+buildGrammar();
+</script>
+</body>
+</html>
